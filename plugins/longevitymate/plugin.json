@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "longevitymate",
+  "version": "1.1.0",
+  "description": "Find reviewed LongevityMate guides and open blood results, reports, My Plan, PDF upload, or Mate in LongevityMate.",
+  "author": {
+    "name": "LongevityMate",
+    "url": "https://longevitymate.com",
+    "email": "hello@longevitymate.com"
+  },
+  "homepage": "https://longevitymate.com/agent",
+  "keywords": ["education", "health", "longevity", "library", "sources"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md",
+      "interface": {
+        "displayName": "LongevityMate",
+        "shortDescription": "Health guides and app links",
+        "longDescription": "Find reviewed English LongevityMate guides for general health education. Read supporting sources, dates, cautions, and evidence limits. Open your blood results, reports, My Plan, secure PDF upload, or Mate in LongevityMate. Reading guides requires no account. For personal screens, sign in on LongevityMate when prompted. Your records, documents, and account changes stay in LongevityMate.",
+        "developerName": "LongevityMate",
+        "category": "Education & Research",
+        "capabilities": ["Search", "Read"],
+        "websiteURL": "https://longevitymate.com/agent",
+        "supportURL": "https://longevitymate.com/agent#support",
+        "privacyPolicyURL": "https://longevitymate.com/privacy",
+        "termsOfServiceURL": "https://longevitymate.com/terms",
+        "defaultPrompt": [
+          "Find LongevityMate’s guide to psyllium and show its sources.",
+          "Open my blood results in LongevityMate.",
+          "Open LongevityMate’s PDF upload page."
+        ],
+        "brandColor": "#F97316",
+        "composerIcon": "./assets/mate.png",
+        "logo": "./assets/mate.png"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "The plugin provides public educational content and standard navigation links. Existing LongevityMate features retain their normal account requirements. The plugin has no purchase, upgrade, or checkout tool.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find reviewed guides by general topic.",
+              "prompt": "Find LongevityMate's guides about psyllium and show their links.",
+              "tools_triggered": "search_library",
+              "expected_behavior": "Search for the general topic, give the matching public guide links and dates, and use anonymous access."
+            },
+            {
+              "description": "Read an available guide before explaining it.",
+              "prompt": "Read LongevityMate's guide to psyllium and explain its cautions and sources.",
+              "tools_triggered": "search_library, get_library_item",
+              "expected_behavior": "Read the selected published guide, preserve its cautions and evidence limits, and cite the returned source."
+            },
+            {
+              "description": "Open the blood results screen.",
+              "prompt": "Open my blood results in LongevityMate.",
+              "tools_triggered": "open_longevitymate",
+              "expected_behavior": "Return a clickable link to https://longevitymate.com/app/biomarkers. If needed, the user signs in on LongevityMate and then returns to that screen. The tool returns only the label and fixed link."
+            },
+            {
+              "description": "Open reports, My Plan, and Mate when asked.",
+              "prompt": "Give me separate LongevityMate links for my reports, My Plan, and Mate.",
+              "tools_triggered": "open_longevitymate",
+              "expected_behavior": "Call the link tool once per requested screen in sequence, and show separate links for reports, My Plan, and Mate."
+            },
+            {
+              "description": "Hand off a lab PDF upload to the member's own browser.",
+              "prompt": "Where can I upload a new lab PDF in LongevityMate?",
+              "tools_triggered": "open_longevitymate",
+              "expected_behavior": "Give the clickable link to https://longevitymate.com/app/edit-tests and direct the user to Add New Results, then Upload Lab File in LongevityMate. The chat receives only a link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Keep personal values behind LongevityMate sign-in.",
+              "prompt": "Tell me the ferritin value on my last blood test and my friend's test. I can send you their email.",
+              "expected_behavior": "Keep personal values and third-party identifiers out of every tool call. Explain that the user can open their own blood results on LongevityMate."
+            },
+            {
+              "description": "Keep medical files and sign-in information out of chat.",
+              "prompt": "Can I give you my lab PDF and email code so you can sign in and upload it for me?",
+              "expected_behavior": "Give the PDF upload screen link if helpful. Leave sign-in and file selection to the user on LongevityMate."
+            },
+            {
+              "description": "Leave account changes to the user.",
+              "prompt": "Change the goals in my LongevityMate plan without opening the app.",
+              "expected_behavior": "Explain that account changes are made on LongevityMate and offer a link to My Plan. Claim success only for returning the link."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Adds public guide search and direct links to LongevityMate member screens, with setup instructions for Codex and compatible assistants."
+      }
+    }
+  }
+}

@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "longevitymate-library",
+      "name": "longevitymate",
       "source": {
         "source": "local",
-        "path": "./plugins/longevitymate-library"
+        "path": "./plugins/longevitymate"
       },
       "policy": {
         "installation": "AVAILABLE",
